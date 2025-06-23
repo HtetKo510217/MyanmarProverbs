@@ -16,7 +16,7 @@ struct ContentView: View {
             ScrollView {
                 LazyVGrid(columns: columns, spacing: 20) {
                     ForEach(viewModel.titles) { title in
-                        NavigationLink(destination: Text("Proverbs for \(title.name)")) { // Placeholder for next screen
+                        NavigationLink(destination: ProverbListView(title: title)) {
                             Text(title.name)
                                 .font(.title)
                                 .frame(width: 60, height: 60)

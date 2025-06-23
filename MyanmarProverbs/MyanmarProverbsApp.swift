@@ -22,12 +22,8 @@ struct MyanmarProverbsApp: App {
     
     var body: some Scene {
         WindowGroup {
-            if hasSeenOnboarding {
-                MainTabView()
-                    .preferredColorScheme(preferredScheme)
-            } else {
-                OnboardingView()
-            }
+            SplashScreen()
+                .preferredColorScheme(preferredScheme)
         }
     }
 }

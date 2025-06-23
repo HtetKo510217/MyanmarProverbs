@@ -9,7 +9,7 @@ struct ProverbListView: View {
     
     var body: some View {
         List(viewModel.proverbs) { proverb in
-            NavigationLink(destination: Text(proverb.description)) { // Placeholder for detail view
+            NavigationLink(destination: ProverbDetailView(proverb: proverb)) {
                 Text(proverb.name)
                     .font(.body)
                     .padding(.vertical, 8)

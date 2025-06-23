@@ -35,13 +35,13 @@ struct MyanmarProverbsApp: App {
 struct MainTabView: View {
     var body: some View {
         TabView {
-            NavigationStack {
+            NavigationView {
                 ContentView()
             }
             .tabItem {
                 Label("Home", systemImage: "house")
             }
-            NavigationStack {
+            NavigationView {
                 SettingsView()
             }
             .tabItem {

@@ -13,36 +13,34 @@ struct ContentView: View {
     @State private var showSettings = false
     
     var body: some View {
-        NavigationStack {
-            ScrollView {
-                LazyVGrid(columns: columns, spacing: 20) {
-                    ForEach(viewModel.titles) { title in
-                        NavigationLink(destination: ProverbListView(title: title)) {
-                            Text(title.name)
-                                .font(.title)
-                                .fontWeight(.bold)
-                                .foregroundColor(Color(hex: "#b97a1a"))
-                                .shadow(color: Color.black.opacity(0.08), radius: 1, x: 0, y: 1)
-                                .frame(width: 60, height: 60)
-                                .background(Color(.systemGray6))
-                                .cornerRadius(12)
-                        }
-                    }
-                }
-                .padding()
-            }
-            .navigationTitle("မြန်မာအက္ခရာများ")
-            .toolbar {
-                ToolbarItem(placement: .navigationBarTrailing) {
-                    Button(action: { showSettings = true }) {
-                        Image(systemName: "gearshape")
+        ScrollView {
+            LazyVGrid(columns: columns, spacing: 20) {
+                ForEach(viewModel.titles) { title in
+                    NavigationLink(destination: ProverbListView(title: title)) {
+                        Text(title.name)
+                            .font(.title)
+                            .fontWeight(.bold)
+                            .foregroundColor(Color(hex: "#b97a1a"))
+                            .shadow(color: Color.black.opacity(0.08), radius: 1, x: 0, y: 1)
+                            .frame(width: 60, height: 60)
+                            .background(Color(.systemGray6))
+                            .cornerRadius(12)
                     }
                 }
             }
-            .sheet(isPresented: $showSettings) {
-                NavigationStack {
-                    SettingsView()
+            .padding()
+        }
+        .navigationTitle("မြန်မာအက္ခရာများ")
+        .toolbar {
+            ToolbarItem(placement: .navigationBarTrailing) {
+                Button(action: { showSettings = true }) {
+                    Image(systemName: "gearshape")
                 }
+            }
+        }
+        .sheet(isPresented: $showSettings) {
+            NavigationView {
+                SettingsView()
             }
         }
     }

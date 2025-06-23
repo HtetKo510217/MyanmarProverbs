@@ -8,14 +8,27 @@
 import SwiftUI
 
 struct ContentView: View {
+    @StateObject private var viewModel = AlphabetGridViewModel()
+    let columns = [GridItem(.adaptive(minimum: 60))]
+    
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        NavigationStack {
+            ScrollView {
+                LazyVGrid(columns: columns, spacing: 20) {
+                    ForEach(viewModel.titles) { title in
+                        NavigationLink(destination: Text("Proverbs for \(title.name)")) { // Placeholder for next screen
+                            Text(title.name)
+                                .font(.title)
+                                .frame(width: 60, height: 60)
+                                .background(Color(.systemGray6))
+                                .cornerRadius(12)
+                        }
+                    }
+                }
+                .padding()
+            }
+            .navigationTitle("မြန်မာအက္ခရာများ")
         }
-        .padding()
     }
 }
 

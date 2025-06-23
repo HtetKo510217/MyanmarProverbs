@@ -10,6 +10,7 @@ import SwiftUI
 struct ContentView: View {
     @StateObject private var viewModel = AlphabetGridViewModel()
     let columns = [GridItem(.adaptive(minimum: 60))]
+    @State private var showSettings = false
     
     var body: some View {
         NavigationStack {
@@ -31,6 +32,18 @@ struct ContentView: View {
                 .padding()
             }
             .navigationTitle("မြန်မာအက္ခရာများ")
+            .toolbar {
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    Button(action: { showSettings = true }) {
+                        Image(systemName: "gearshape")
+                    }
+                }
+            }
+            .sheet(isPresented: $showSettings) {
+                NavigationStack {
+                    SettingsView()
+                }
+            }
         }
     }
 }

@@ -7,11 +7,16 @@ struct SplashScreen: View {
     @State private var isLoading = true
     @State private var size = 0.8
     @State private var opacity = 0.5
+    @AppStorage("hasSeenOnboarding") private var hasSeenOnboarding = false
     
     var body: some View {
         Group {
             if isActive && shouldShowApp {
-                MainTabView()
+                if hasSeenOnboarding {
+                    MainTabView()
+                } else {
+                    OnboardingView()
+                }
             } else {
                 VStack {
                     VStack(spacing: 20) {
